@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport">
+    <title>
+        {% block title %}
+            Django App
+        {% endblock %}
+    </title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:ital,wght@0,100..900;1,100..900&display=swap"
+          rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Grey+Qo&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'bootstrap/css/bootstrap.min.css' %}"/>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    {% block extra_css %}
+
+    {% endblock %}
+</head>
+<body>
+<div class="navbar">
+    <nav class="navbar navbar-expand-xl bg-body-tertiary fixed-top">
+        <div class="container">
+            <a class="navbar-brand fs-4" href="/">Armandon
+                <img src="{% static 'images/shop_bag.png' %}" height="50" width="50" alt="logo"/>
+            </a>
+            <button class="navbar-toggler border-0" type="button" data-bs-toggle="offcanvas"
+                    data-bs-target="#offcanvasNavbar" aria-controls="offcanvasNavbar" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="sidebar offcanvas offcanvas-start" tabindex="-1" id="offcanvasNavbar"
+                 aria-labelledby="offcanvasNavbarLabel">
+                <div class="offcanvas-header border-bottom">
+                    <h5 class="offcanvas-title justify-content-center align-items-center" id="offcanvasNavbarLabel">
+                        Armandon</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+                </div>
+                <div class="offcanvas-body">
+                    <ul class="navbar-nav align-items-center justify-content-center flex-grow-1 pe-3">
+                        <li class="nav-item">
+                            <a class="nav-link active" aria-current="page" href="/">HOME</a>
+                        </li>
+                        <li class="nav-item mx-2">
+                            <a class="nav-link active" aria-current="page" href="/about">ABOUT US</a>
+                        </li>
+                        <li class="nav-item mx-2">
+                            <a class="nav-link active" aria-current="page" href="#">CONTACT</a>
+                        </li>
+                        <li class="nav-item mx-2">
+                            <a class="nav-link" id="shop" href="{% url 'products:list' %}">SHOP</a>
+                        </li>
+                        <li class="nav-item mx-2">
+                            <a class="nav-link" id="sell" href="{% url 'products:new-product' %}">SELL AN ITEM</a>
+                        </li>
+
+                    </ul>
+                    <div class="d-flex align-items-center" id="buttons">
+                        {% if user.is_authenticated %}
+                            <form class="logout" action="{% url 'users:logout' %}"
+                                  method="post">
+                                {% csrf_token %}
+                                <div id="signout">
+                                    <button type="submit" class="btn btn-danger mx-2">SIGN OUT</button>
+                                </div>
+                            
+                            </form>
+                            <img class="ms-5" src="{% static 'images/user.png' %}" height="30" width="30" alt="profile"/>
+                            <span class="fs-5 m-2 text-black fw-semibold">{{ user.username }}</span>
+
+                        {% else %}
+                            <a type="button" class="btn btn-danger mx-2"
+                               href="{% url 'users:register' %}">SIGN UP</a>
+                            <a type="button" class="btn btn-outline-dark mx-2"
+                               href="{% url 'users:login' %}">SIGN IN</a>
+                        {% endif %}
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </nav>
+</div>
+<main>
+    {% block content %}
+
+    {% endblock %}
+</main>
+<script src="{% static 'bootstrap/js/bootstrap.bundle.min.js' %}"></script>
+</body>
+</html>

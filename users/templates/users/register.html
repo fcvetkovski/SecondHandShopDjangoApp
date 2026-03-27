@@ -1,0 +1,27 @@
+{% extends 'layout.html' %}
+{% load static %}
+{% block title %}
+    Register a New User
+{% endblock %}
+{% block extra_css %}
+    <link rel="stylesheet" href="{% static 'css/register.css' %}">
+{% endblock %}
+{% block content %}
+
+    <section>
+        <div id="signin">
+            <h1>Create an account</h1>
+            <form class="d-flex flex-column justify-content-center  form-with-validation"
+                  action="{% url 'users:register' %}" method="post">
+                {% csrf_token %}
+                {{ form }}
+                <button class="form-submit">Submit</button>
+            </form>
+        </div>
+        <div id="help">
+            <h1>Welcome!</h1>
+        </div>
+
+    </section>
+
+{% endblock %}

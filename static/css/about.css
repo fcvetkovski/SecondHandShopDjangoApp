@@ -1,0 +1,35 @@
+#main{
+    min-height: 110vh;
+}
+#aboutus{
+    height: 370px;
+    background-image: linear-gradient(to right, #ede6f4, #b98e7a, #815542);;
+    background-size: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+#aboutus h1{
+    margin-top: 70px;
+    font-size: 65px;
+    text-align: center;
+    color: #ffffff;
+}
+div.container.d-flex{
+    margin-top: 100px;
+}
+img{
+    border-radius: 15px;
+}
+div.container.d-flex.flex-column{
+    margin-top:0;
+}
+p{
+    font-size: 16px;
+    text-align: justify;
+}
+button.btn.btn-danger{
+    width:auto;
+    align-self: center;
+    border-radius: 4px;
+}

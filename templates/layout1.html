@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>
+        {% block title %}
+            Women Products
+        {% endblock %}
+    </title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:ital,wght@0,100..900;1,100..900&display=swap"
+          rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Grey+Qo&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'bootstrap/css/bootstrap.min.css' %}"/>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}"/>
+    {% block extra_css %}
+        <link rel="stylesheet" href="{% static 'css/products_list.css' %}"/>
+    {% endblock %}
+</head>
+<body>
+<div class="navbar">
+    <nav class="navbar navbar-expand-xl bg-body-tertiary fixed-top">
+        <div class="container">
+            <a class="navbar-brand fs-4" href="/">
+                Armandon
+                <img src="{% static 'images/shop_bag.png' %}" height="50" width="50" alt="shop-bag"/>
+            </a>
+            <button class="navbar-toggler border-0" type="button" data-bs-toggle="offcanvas"
+                    data-bs-target="#offcanvasNavbar" aria-controls="offcanvasNavbar" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="sidebar canvas canvas-start d-flex justify-content-center" tabindex="-1"
+                 id="offcanvasNavbar" aria-labelledby="offcanvasNavbarLabel">
+                <div class="offcanvas-header border-bottom">
+                    <h5 class="offcanvas-title justify-content-center align-items-center" id="offcanvasNavbarLabel">
+                        Armandon</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+                </div>
+
+                <div class="offcanvas-body">
+                    <ul class="navbar-nav align-items-baseline justify-content-center flex-grow-1 pe-3" id="list">
+                        <li class="nav-item mx-2">
+                            <a class="nav-link active" aria-current="page" href="/">HOME</a>
+                        </li>
+                        <li class="nav-item mx-2">
+                            <div class="dropdown">
+
+                                <a class="text-decoration-none text-black" href="{% url 'products:women-products' %}">
+                                    WOMEN
+                                </a>
+                                <button class="btn dropdown-toggle dropdown-toggle-split border-0" type="button"
+                                        id="dropdownMenuButton" data-bs-toggle="dropdown" aria-expanded="false">
+                                    <span class="visually-hidden">Toggle Dropdown</span>
+                                </button>
+                                <ul class="dropdown-menu border-0" aria-labelledby="dropdownMenuButton">
+                                    <li><a class="dropdown-item" href="{% url 'products:women-clothing' %}">Clothing</a>
+                                    </li>
+                                    <li><a class="dropdown-item" href="{% url 'products:women-shoes' %}">Shoes</a></li>
+                                    <li><a class="dropdown-item" href="{% url 'products:women-accessories' %}">Accessories</a>
+                                    </li>
+                                </ul>
+                            </div>
+                        </li>
+                        <li class="nav-item mx-2">
+                            <div class="dropdown">
+
+                                <a class="text-decoration-none text-black" href="{% url 'products:men-products' %}">
+                                    MEN
+                                </a>
+
+
+                                <button class="btn dropdown-toggle dropdown-toggle-split border-0" type="button"
+                                        id="dropdownMenuButton" data-bs-toggle="dropdown" aria-expanded="false">
+                                    <span class="visually-hidden">Toggle Dropdown</span>
+                                </button>
+
+
+                                <ul class="dropdown-menu border-0" aria-labelledby="dropdownMenuButton">
+                                    <li><a class="dropdown-item" href="{% url 'products:men-clothing' %}">Clothing</a>
+                                    </li>
+                                    <li><a class="dropdown-item" href="{% url 'products:men-shoes' %}">Shoes</a></li>
+                                    <li><a class="dropdown-item"
+                                           href="{% url 'products:men-accessories' %}">Accessories</a></li>
+                                </ul>
+                            </div>
+                        </li>
+                        <li class="nav-item mx-2">
+                            <div class="dropdown">
+
+                                <a class="text-decoration-none text-black"
+                                   href="{% url 'products:children-products' %}">
+                                    CHILDREN
+                                </a>
+
+
+                                <button class="btn dropdown-toggle dropdown-toggle-split border-0" type="button"
+                                        id="dropdownMenuButton" data-bs-toggle="dropdown" aria-expanded="false">
+                                    <span class="visually-hidden">Toggle Dropdown</span>
+                                </button>
+
+
+                                <ul class="dropdown-menu border-0" aria-labelledby="dropdownMenuButton">
+                                    <li><a class="dropdown-item"
+                                           href="{% url 'products:children-clothing' %}">Clothing</a></li>
+                                    <li><a class="dropdown-item" href="{% url 'products:children-shoes' %}">Shoes</a>
+                                    </li>
+                                    <li><a class="dropdown-item" href="{% url 'products:children-accessories' %}">Accessories</a>
+                                    </li>
+                                </ul>
+                            </div>
+                        </li>
+                    </ul>
+                    <div class="d-flex align-items-center" id="buttons">
+                        {% if user.is_authenticated %}
+                            <form class="logout" action="{% url 'users:logout' %}"
+                                  method="post">
+                                {% csrf_token %}
+                                <div id="signout">
+                                    <button type="submit" class="btn btn-danger mx-2">SIGN OUT</button>
+                                </div>
+
+                            </form>
+                            <img class="ms-5" src="{% static 'images/user.png' %}" height="30" width="30" alt="profile"/>
+                            <span class="fs-5 m-1 text-black fw-semibold">{{ user.username }}</span>
+
+                        {% else %}
+                            <a type="button" class="btn btn-danger mx-2"
+                               href="{% url 'users:register' %}">SIGN UP</a>
+                            <a type="button" class="btn btn-outline-dark mx-2"
+                               href="{% url 'users:login' %}">SIGN IN</a>
+                        {% endif %}
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </nav>
+</div>
+<main>
+    <div class="dropdown d-flex justify-content-start mb-0 pb-0 ms-4 ps-4" id="sort">
+        <button class="btn btn-dark dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+            Sort Products
+        </button>
+        <ul class="dropdown-menu">
+            <li><a class="dropdown-item" href="?sort=-date">Most Recent</a></li>
+            <li><a class="dropdown-item" href="?sort=price">Price Low to High</a></li>
+            <li><a class="dropdown-item" href="?sort=-price">Price High to Low</a></li>
+            <li><a class="dropdown-item" href="?sort=title">Name A-Z</a></li>
+            <li><a class="dropdown-item" href="?sort=-title">Name Z-A</a></li>
+        </ul>
+    </div>
+    {% block content %}
+        <section class="p-5 text-center">
+            <h1>Women Products</h1>
+            <div class="row p-5 m-5">
+                {% for product in products %}
+                    <div class="col-xxl-4 col-lg-6 col-md-12">
+                        <article class="p-3">
+                            <a href="{% url 'products:page' slug=product.slug %}">
+                                <img src="{{ product.image.url }}"
+                                     alt="{{ product.title }}"
+                                />
+                                <h2>
+                                    {{ product.title }}
+                                </h2>
+                                <h3>${{ product.price }}</h3>
+                                <p>
+                                    {{ product.date }} by {{ product.author }}
+                                </p>
+                            </a>
+                        </article>
+                    </div>
+                {% endfor %}
+            </div>
+        </section>
+    {% endblock %}
+</main>
+<footer class="p-5 mt-5 position-relative">
+    <div class="container d-flex flex-column justify-content-center align-items-center text-white p-5 border-bottom fs-5">
+        <a class="navbar-brand fs-4 text-black" href="/">Armandon
+            <img src="{% static 'images/shop_bag.png' %}" height="50" width="50" alt="shop-bag"/>
+        </a>
+        <ul class="navbar-nav align-items-center justify-content-center flex-grow-1 pe-3 d-flex flex-row pt-3">
+            <li class="nav-item mx-4">
+                <a class="nav-link active" aria-current="page" href="/">HOME</a>
+            </li>
+            <li class="nav-item mx-4">
+                <a class="nav-link active" aria-current="page" href="/about">ABOUT US</a>
+            </li>
+            <li class="nav-item mx-4">
+                <a class="nav-link active" aria-current="page" href="#">CONTACT</a>
+            </li>
+            <li class="nav-item mx-4">
+                <a class="nav-link" href="#">SHOP</a>
+            </li>
+            <li class="nav-item mx-2">
+                <a class="nav-link" href="#">SELL AN ITEM</a>
+            </li>
+        </ul>
+    </div>
+    <p class="lead"> Copyright &copy; 2024, Armandon. All Rights Reserved.</p>
+</footer>
+<script src="{% static 'bootstrap/js/bootstrap.bundle.min.js' %}"></script>
+</body>
+</html>
+

@@ -1,0 +1,35 @@
+{% extends 'layout1.html' %}
+{% load static %}
+<html lang="en">
+{% block title %}
+    Men's Accessories
+{% endblock %}
+{% block extra_css %}
+            <link rel="stylesheet" href="{% static 'css/products_list.css' %}">
+{% endblock %}
+{% block content %}
+   <section class="p-5 text-center">
+            <h1>Men's Accessories</h1>
+
+            <div class="row p-5 m-5">
+                {% for product in products %}
+                    <div class="col-xxl-4 col-lg-6 col-md-12">
+                        <article class="p-3">
+                            <a href="{% url 'products:page' slug=product.slug %}">
+                                <img src="{{ product.image.url }}"
+                                     alt="{{ product.title }}"
+                                />
+                                <h2>
+                                    {{ product.title }}
+                                </h2>
+                                <h3>${{ product.price }}</h3>
+                                <p>
+                                    {{ product.date }} by {{ product.author }}
+                                </p>
+                            </a>
+                        </article>
+                    </div>
+                {% endfor %}
+            </div>
+        </section>
+{% endblock %}

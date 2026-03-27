@@ -1,0 +1,66 @@
+.navbar-brand.fs-4 {
+    font-family: "Grey Qo", cursive;
+    font-weight: 800;
+    font-size: 3rem !important;
+}
+h5{
+    font-family: "Grey Qo", cursive;
+    font-weight: 800;
+    font-size: 3rem !important;
+}
+nav.navbar.navbar-expand-lg.bg-body-tertiary.fixed-top{
+    border-bottom: 1px solid black;
+}
+#sell{
+     color: black;
+     border-radius: 5px;
+ }
+#shop{
+    color: black;
+    border-radius: 5px;
+}
+@media(min-width: 1200px) {
+    #sell{
+        background-color: #212529;
+        color: white;
+    }
+    #shop{
+        background-color: #212529;
+        color: white;
+    }
+}
+
+footer{
+    background-image: linear-gradient(to right, #282626, #d1acac);
+    width:100%;
+}
+p.lead{
+    text-align: center;
+    color: white;
+    margin-top: 10px;
+    padding-top: 10px;
+    font-size: 20px;
+}
+#buttons{
+    /*margin-left: 30px;*/
+    margin-top: 5px;
+}
+.btn-danger{
+    background-color: #ffffff;
+  color: #ff0000;
+  border: 1px solid #ff0000;
+}
+/*.btn-dark{*/
+/*    background-color: #ffffff;*/
+/*  color: #000000;*/
+/*  border: 1px solid #000000;*/
+/*}*/
+#signout{
+    margin-left:50px;
+}
+@media(min-width: 1200px) {
+    #list{
+       margin-top: 6px;
+
+    }
+}

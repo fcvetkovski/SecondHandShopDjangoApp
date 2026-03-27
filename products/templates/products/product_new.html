@@ -1,0 +1,64 @@
+{% extends 'layout.html' %}
+{% load static %}
+
+<html lang="en">
+{% block title %}
+    Add New Product
+{% endblock %}
+
+{% block extra_css %}
+    <link rel="stylesheet" href="{% static 'css/product_new.css' %}">
+{% endblock %}
+
+{% block content %}
+    <section>
+        <h1>Sell Product</h1>
+        <form class="form-with-validation d-flex" action="{% url 'products:new-product' %}" method="post"
+              enctype="multipart/form-data">
+            {% csrf_token %}
+
+            <!-- Left column -->
+            <div class="left-column">
+                <div class="form-group">
+                    {{ form.title.label_tag }}
+                    {{ form.title }}
+                </div>
+                <div class="form-group">
+                    {{ form.description.label_tag }}
+                    {{ form.description }}
+                </div>
+                <div class="form-group">
+                    {{ form.audience.label_tag }}
+                    {{ form.audience }}
+                </div>
+                <div class="form-group">
+                    {{ form.category.label_tag }}
+                    {{ form.category }}
+                </div>
+            </div>
+
+            <!-- Right column -->
+            <div class="right-column">
+                <div class="form-group">
+                    {{ form.condition.label_tag }}
+                    {{ form.condition }}
+                </div>
+                <div class="form-group">
+                    {{ form.size.label_tag }}
+                    {{ form.size }}
+                </div>
+                <div class="form-group">
+                    {{ form.price.label_tag }}
+                    {{ form.price }}
+                </div>
+                <div class="form-group">
+                    {{ form.image.label_tag }}
+                    {{ form.image }}
+                </div>
+                <button class="form-submit">Submit</button>
+                <div id="bubbles"></div>
+            </div>
+
+        </form>
+    </section>
+{% endblock %}

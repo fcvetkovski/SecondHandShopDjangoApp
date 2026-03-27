@@ -1,0 +1,75 @@
+main {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+section {
+    max-width: 800px; /* Widen the section */
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.7);
+}
+
+/* Styling for the form columns */
+.form-with-validation {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+}
+
+.left-column,
+.right-column {
+    width: 48%; /* Each column takes up about half the space */
+    display: flex;
+    flex-direction: column;
+}
+
+/* Ensure labels stay with inputs */
+.form-group {
+    margin-bottom: 15px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 5px;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 16px;
+    width: 100%;
+}
+
+section h1 {
+    font-size: 24px;
+    margin-bottom: 20px;
+    text-align: center;
+    margin-top: 50px;
+}
+
+.form-with-validation button {
+    margin-top: 10px;
+     padding: 15px;
+    background-image: linear-gradient(to left, #282626, #d1acac);
+    border: none;
+    color:white;
+    border-radius: 10px;
+    font-size: 18px;
+    width: 100%;
+}
+#bubbles{
+    height: 100%;
+    background: url('data:image/svg+xml;base64,PHN2ZyBpZD0idmlzdWFsIiB2aWV3Qm94PSIwIDAgNjc1IDkwMCIgd2lkdGg9IjY3NSIgaGVpZ2h0PSI5MDAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgeG1sbnM6eGxpbms9Imh0dHA6Ly93d3cudzMub3JnLzE5OTkveGxpbmsiIHZlcnNpb249IjEuMSI+PHJlY3QgeD0iMCIgeT0iMCIgd2lkdGg9IjY3NSIgaGVpZ2h0PSI5MDAiIGZpbGw9IiNGRkZGRkYiPjwvcmVjdD48ZyBmaWxsPSIjOWU4ZThlIj48Y2lyY2xlIHI9IjczIiBjeD0iNzIiIGN5PSIxOTAiPjwvY2lyY2xlPjxjaXJjbGUgcj0iMjMiIGN4PSI1MjgiIGN5PSI1NjUiPjwvY2lyY2xlPjxjaXJjbGUgcj0iNTciIGN4PSI3NiIgY3k9IjY2NCI+PC9jaXJjbGU+PGNpcmNsZSByPSIyNCIgY3g9IjQyOSIgY3k9IjIzNCI+PC9jaXJjbGU+PGNpcmNsZSByPSIzMSIgY3g9IjE2NSIgY3k9Ijg2MyI+PC9jaXJjbGU+PGNpcmNsZSByPSIzNCIgY3g9IjI4NyIgY3k9IjM2OSI+PC9jaXJjbGU+PGNpcmNsZSByPSI2NyIgY3g9IjY1NyIgY3k9Ijc2OCI+PC9jaXJjbGU+PGNpcmNsZSByPSI0NyIgY3g9IjQwNiIgY3k9Ijc5MSI+PC9jaXJjbGU+PGNpcmNsZSByPSIzMCIgY3g9IjY0MyIgY3k9IjIxMSI+PC9jaXJjbGU+PGNpcmNsZSByPSI1MyIgY3g9IjUzIiBjeT0iMzYyIj48L2NpcmNsZT48Y2lyY2xlIHI9IjU2IiBjeD0iNTE0IiBjeT0iMTciPjwvY2lyY2xlPjxjaXJjbGUgcj0iNjAiIGN4PSI2NDkiIGN5PSI0NjIiPjwvY2lyY2xlPjxjaXJjbGUgcj0iNjgiIGN4PSI1NCIgY3k9IjMyIj48L2NpcmNsZT48Y2lyY2xlIHI9IjM2IiBjeD0iMjc3IiBjeT0iNzExIj48L2NpcmNsZT48Y2lyY2xlIHI9IjUyIiBjeD0iMzI3IiBjeT0iMyI+PC9jaXJjbGU+PGNpcmNsZSByPSIyNiIgY3g9IjIxMCIgY3k9IjU3NSI+PC9jaXJjbGU+PGNpcmNsZSByPSI1MiIgY3g9IjY2OCIgY3k9IjM5Ij48L2NpcmNsZT48Y2lyY2xlIHI9IjU3IiBjeD0iMzUyIiBjeT0iNTE5Ij48L2NpcmNsZT48Y2lyY2xlIHI9IjY2IiBjeD0iNDU4IiBjeT0iMzg3Ij48L2NpcmNsZT48Y2lyY2xlIHI9IjQzIiBjeD0iMjU5IiBjeT0iMTkxIj48L2NpcmNsZT48Y2lyY2xlIHI9IjIzIiBjeD0iNTI1IiBjeT0iODk4Ij48L2NpcmNsZT48Y2lyY2xlIHI9IjU4IiBjeD0iMTkiIGN5PSI4ODkiPjwvY2lyY2xlPjxjaXJjbGUgcj0iMzQiIGN4PSIyMyIgY3k9IjUxMCI+PC9jaXJjbGU+PC9nPjwvc3ZnPg==') 65% 41%;
+
+}
+@media(max-width: 768px){
+    section{
+        height:800px;
+    }
+}

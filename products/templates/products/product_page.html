@@ -1,0 +1,30 @@
+{% extends 'layout.html' %}
+{% load static %}
+<html lang="en">
+{% block title %}
+    {{ product.title }}
+{% endblock %}
+{% block extra_css %}
+    <link rel="stylesheet" href="{% static 'css/product_page.css' %}">
+{% endblock %}
+{% block content %}
+    <section>
+        <div class="container mt-5 pt-5">
+            <div class="row  justify-content-center">
+                <div class="col-xl-6 col-md-12 mx-auto text-center">
+                    <img src="{{ product.image.url }}"
+                         alt="{{ post.title }}"
+                    /><p id="date">{{ product.date }}</p>
+                </div>
+                <div class="p-5 col-xl-6 col-md-12 d-flex flex-column mx-auto">
+                    <h1>{{ product.title }}</h1>
+                    <h3>${{ product.price }}</h3>
+                    <h6 class="mt-2">Condition: {{ product.condition }}</h6>
+                    <h6 class="mb-4">Size: {{ product.size }}</h6>
+                    <p>{{ product.description }}</p>
+
+                </div>
+            </div>
+        </div>
+    </section>
+{% endblock %}

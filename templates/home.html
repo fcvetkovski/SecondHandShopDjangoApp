@@ -1,0 +1,21 @@
+{% extends 'layout-home.html' %}
+{% load static %}
+{% block title %}
+    Home
+{% endblock %}
+{% block extra_css %}
+    <link rel="stylesheet" href="{% static 'css/home.css' %}">
+{% endblock %}
+{% block content %}
+    <section class="main d-flex align-items-center" style="background-image: url('{% static 'images/home.jpeg.JPG' %}');">
+        <div class="container">
+            <div class="d-flex flex-column">
+                <div class="container d-flex flex-column">
+                    <h2>Sustainable Style for Less</h2>
+                    <h1>Curated Pre-Loved Pieces</h1>
+                    <a type="button" class="btn btn-light" href="{% url 'products:list' %}">Shop Now →</a>
+                </div>
+            </div>
+        </div>
+    </section>
+{% endblock %}
